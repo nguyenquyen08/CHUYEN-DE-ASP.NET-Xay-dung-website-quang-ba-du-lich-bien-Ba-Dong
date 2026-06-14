@@ -1,0 +1,42 @@
+﻿@model bienbadong.Models.Tour
+@{
+    ViewData["Title"] = "Thêm Tour";
+    Layout = "_AdminLayout";
+}
+
+<h3>Thêm Tour mới</h3>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="mt-3">
+    <div class="mb-3">
+        <label class="form-label">Tên Tour</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Mô tả</label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="row">
+        <div class="col-4 mb-3">
+            <label class="form-label">Giá (VNĐ)</label>
+            <input asp-for="Price" type="number" class="form-control" />
+        </div>
+        <div class="col-4 mb-3">
+            <label class="form-label">Số ngày</label>
+            <input asp-for="Duration" type="number" class="form-control" />
+        </div>
+        <div class="col-4 mb-3">
+            <label class="form-label">Loại (bien/ca/nghi)</label>
+            <input asp-for="Category" class="form-control" />
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">URL ảnh (hoặc upload bên dưới)</label>
+        <input asp-for="ImageUrl" class="form-control" placeholder="https://..." />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Hoặc Upload ảnh từ máy</label>
+        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+    </div>
+    <button class="btn btn-primary">Lưu</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

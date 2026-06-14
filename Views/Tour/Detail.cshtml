@@ -1,0 +1,24 @@
+﻿@model bienbadong.Models.Tour
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="@Model.ImageUrl" class="img-fluid rounded shadow" alt="@Model.Name"
+                 onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80'" />
+        </div>
+        <div class="col-md-6">
+            <h2 class="fw-bold">@Model.Name</h2>
+            <span class="badge bg-info mb-2">@Model.Duration ngày</span>
+            <p class="text-muted">@Model.Description</p>
+            <h3 class="text-danger fw-bold">@Model.Price.ToString("N0") đ</h3>
+
+            <a asp-controller="Booking" asp-action="Index"
+               class="btn btn-primary btn-lg mt-3">Đặt Tour này</a>
+            <a asp-controller="Tour" asp-action="Index"
+               class="btn btn-outline-secondary btn-lg mt-3">Quay lại danh sách</a>
+        </div>
+    </div>
+</div>

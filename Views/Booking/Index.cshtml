@@ -1,0 +1,72 @@
+﻿@model bienbadong.Models.Booking
+@{
+    ViewData["Title"] = "Đặt Tour";
+    var tours = ViewBag.Tours as List<bienbadong.Models.Tour>;
+}
+
+<div class="container py-5">
+    <h2 class="fw-bold text-center mb-4">Đặt Tour Ba Động</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form asp-action="Index" method="post" class="card shadow p-4">
+
+                <div class="mb-3">
+                    <label class="form-label">Họ và tên</label>
+                    <input asp-for="FullName" class="form-control" placeholder="Nguyễn Văn A" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" placeholder="example@email.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số điện thoại</label>
+                    <input asp-for="Phone" class="form-control" placeholder="0900 000 000" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Chọn Tour</label>
+                    <select asp-for="TourId" class="form-select">
+                        <option value="">-- Chọn tour --</option>
+                        @foreach (var tour in tours!)
+                        {
+                            <option value="@tour.Id">@tour.Name - @tour.Price.ToString("N0") đ</option>
+                        }
+                    </select>
+                    <span asp-validation-for="TourId" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <label class="form-label">Ngày khởi hành</label>
+                        <input asp-for="TravelDate" type="date" class="form-control" />
+                        <span asp-validation-for="TravelDate" class="text-danger"></span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <label class="form-label">Số người</label>
+                        <input asp-for="Guests" type="number" class="form-control" min="1" max="50" />
+                        <span asp-validation-for="Guests" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Yêu cầu đặc biệt</label>
+                    <textarea asp-for="Note" class="form-control" rows="3" placeholder="Ăn chay, trẻ em..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Gửi yêu cầu đặt Tour</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

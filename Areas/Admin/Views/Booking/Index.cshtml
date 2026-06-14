@@ -1,0 +1,62 @@
+﻿@model List<bienbadong.Models.Booking>
+@{
+    ViewData["Title"] = "Đơn đặt Tour";
+    Layout = "_AdminLayout";
+}
+
+<h3>Quản lý đơn đặt Tour</h3>
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-sm @(ViewBag.Status == null ? "btn-primary" : "btn-outline-primary")">Tất cả</a>
+    <a asp-action="Index" asp-route-status="pending" class="btn btn-sm @(ViewBag.Status == "pending" ? "btn-warning" : "btn-outline-warning")">Chờ xử lý</a>
+    <a asp-action="Index" asp-route-status="confirmed" class="btn btn-sm @(ViewBag.Status == "confirmed" ? "btn-success" : "btn-outline-success")">Đã xác nhận</a>
+    <a asp-action="Index" asp-route-status="cancelled" class="btn btn-sm @(ViewBag.Status == "cancelled" ? "btn-danger" : "btn-outline-danger")">Đã hủy</a>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Ngày đặt</th>
+            <th>Khách hàng</th>
+            <th>SĐT/Email</th>
+            <th>Tour</th>
+            <th>Ngày khởi hành</th>
+            <th>Số người</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model)
+        {
+            <tr>
+                <td>@b.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@b.FullName</td>
+                <td>@b.Phone<br /><small>@b.Email</small></td>
+                <td>@b.Tour?.Name</td>
+                <td>@b.TravelDate.ToString("dd/MM/yyyy")</td>
+                <td>@b.Guests</td>
+                <td>
+                    <span class="badge bg-@(b.Status == "pending" ? "warning" : b.Status == "confirmed" ? "success" : "danger")">
+                        @b.Status
+                    </span>
+                </td>
+                <td>
+                    <form asp-action="UpdateStatus" method="post" class="d-flex gap-1">
+                        <input type="hidden" name="id" value="@b.Id" />
+                        <select name="status" class="form-select form-select-sm">
+                            <option value="pending" selected="@(b.Status == "pending")">Chờ xử lý</option>
+                            <option value="confirmed" selected="@(b.Status == "confirmed")">Xác nhận</option>
+                            <option value="cancelled" selected="@(b.Status == "cancelled")">Hủy</option>
+                        </select>
+                        <button class="btn btn-sm btn-primary">Lưu</button>
+                    </form>
+                    <form asp-action="Delete" asp-route-id="@b.Id" method="post" class="mt-1"
+                          onsubmit="return confirm('Xóa đơn này?')">
+                        <button class="btn btn-sm btn-outline-danger w-100">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

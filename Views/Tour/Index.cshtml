@@ -1,0 +1,47 @@
+﻿@model List<bienbadong.Models.Tour>
+@{
+    ViewData["Title"] = "Tour du lịch";
+}
+
+<div class="container py-5">
+    <h2 class="fw-bold text-center mb-2">Tất cả Tour du lịch</h2>
+    <p class="text-muted text-center mb-4">Khám phá những trải nghiệm tuyệt vời tại biển Ba Động</p>
+
+    <!-- Bộ lọc theo category -->
+    <div class="d-flex justify-content-center gap-2 mb-4">
+        <a asp-action="Index" class="btn btn-sm @(ViewBag.Category == null ? "btn-primary" : "btn-outline-primary")">Tất cả</a>
+        <a asp-action="Index" asp-route-category="bien" class="btn btn-sm @(ViewBag.Category == "bien" ? "btn-primary" : "btn-outline-primary")">Biển</a>
+        <a asp-action="Index" asp-route-category="ca" class="btn btn-sm @(ViewBag.Category == "ca" ? "btn-primary" : "btn-outline-primary")">Câu cá</a>
+        <a asp-action="Index" asp-route-category="nghi" class="btn btn-sm @(ViewBag.Category == "nghi" ? "btn-primary" : "btn-outline-primary")">Nghỉ dưỡng</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p class="text-center text-muted">Chưa có tour nào trong danh mục này.</p>
+    }
+
+    <div class="row g-4">
+        @foreach (var tour in Model)
+        {
+            <div class="col-md-4">
+                <div class="card h-100 shadow">
+                    <img src="@tour.ImageUrl" class="card-img-top" alt="@tour.Name"
+                         style="height:200px; object-fit:cover;"
+                         onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80'" />
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">@tour.Name</h5>
+                        <p class="card-text text-muted">@tour.Description</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-danger fw-bold fs-5">@tour.Price.ToString("N0") đ</span>
+                            <span class="badge bg-info">@tour.Duration ngày</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a asp-controller="Tour" asp-action="Detail" asp-route-id="@tour.Id"
+                           class="btn btn-primary w-100">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

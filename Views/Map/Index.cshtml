@@ -1,0 +1,28 @@
+﻿<div id="map" style="width:100%; height:450px; border-radius:12px;"></div>
+
+@section Scripts {
+    <script>
+        function initMap() {
+            const baDong = { lat: 9.5975, lng: 106.5736 };
+            const map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 13,
+                center: baDong,
+                mapTypeId: "hybrid"   // vệ tinh + tên đường
+            });
+
+            new google.maps.Marker({
+                position: baDong,
+                map: map,
+                title: "Biển Ba Động",
+                icon: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+            });
+
+            new google.maps.InfoWindow({
+                content: `<b>Biển Ba Động</b><br>Xã Trường Long Hoà, Duyên Hải, Trà Vinh`
+            }).open(map);
+        }
+    </script>
+    <script async defer
+            src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap">
+    </script>
+}

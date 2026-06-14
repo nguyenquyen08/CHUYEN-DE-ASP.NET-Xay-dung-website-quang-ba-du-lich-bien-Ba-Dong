@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<h3>Tổng quan</h3>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-center p-4 shadow">
+            <h2 class="text-primary">@ViewBag.TotalTours</h2>
+            <p>Tổng số Tour</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center p-4 shadow">
+            <h2 class="text-success">@ViewBag.TotalBookings</h2>
+            <p>Tổng đơn đặt tour</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center p-4 shadow">
+            <h2 class="text-warning">@ViewBag.PendingBookings</h2>
+            <p>Đơn chờ xử lý</p>
+        </div>
+    </div>
+</div>
